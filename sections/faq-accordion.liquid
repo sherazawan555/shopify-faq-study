@@ -1,0 +1,40 @@
+{% style %}
+  #faq-{{ section.id }} { max-width: 720px; margin: 0 auto; padding: 40px 16px; }
+  #faq-{{ section.id }} details { border-bottom: 1px solid #ddd; padding: 14px 0; }
+  #faq-{{ section.id }} summary { cursor: pointer; font-weight: 600; }
+{% endstyle %}
+
+<div id="faq-{{ section.id }}">
+  {% if section.settings.heading != blank %}
+    <h2>{{ section.settings.heading | escape }}</h2>
+  {% endif %}
+
+  {% for block in section.blocks %}
+    <details {{ block.shopify_attributes }}>
+      <summary>{{ block.settings.question | escape }}</summary>
+      <div>{{ block.settings.answer }}</div>
+    </details>
+  {% endfor %}
+</div>
+
+{% schema %}
+{
+  "name": "FAQ accordion",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Common questions" }
+  ],
+  "blocks": [
+    {
+      "type": "faq",
+      "name": "Question",
+      "settings": [
+        { "type": "text", "id": "question", "label": "Question", "default": "How long is delivery?" },
+        { "type": "richtext", "id": "answer", "label": "Answer", "default": "<p>Add your answer here.</p>" }
+      ]
+    }
+  ],
+  "presets": [
+    { "name": "FAQ accordion", "blocks": [{ "type": "faq" }] }
+  ]
+}
+{% endschema %}
